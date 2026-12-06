@@ -396,7 +396,7 @@ Adapted for project cards.
     font-weight: 800;
     color: var(--morado);
     text-transform: uppercase;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.8rem;
 }
 
 .sobre-mi-contenido {
@@ -432,25 +432,16 @@ Adapted for project cards.
     margin-bottom: 1rem;
 }
 
-.sobre-mi-herramientas {
-    grid-column: 1 / -1;
-    text-align: center;
-}
-
-.sobre-mi-herramientas h3 {
-    font-family: var(--font1);
-    font-size: 1.2rem;
-    color: var(--morado);
-    margin-bottom: 1rem;
-}
+/* LOGROS ACADÉMICOS */
 
 .logros-academicos {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: 0.5rem;
     max-width: 60ch;
-    margin-top: 1.8rem;
-    padding: 1.2rem 0;
+    margin-top: 1.2rem;
+    margin-bottom: 0;
+    padding: 0.7rem 0;
     border-top: 1px solid rgba(74, 44, 109, 0.2);
     border-bottom: 1px solid rgba(74, 44, 109, 0.2);
 }
@@ -467,39 +458,59 @@ Adapted for project cards.
 .logro svg {
     width: 24px;
     height: 24px;
-    margin-bottom: 0.2rem;
+    max-width: 24px;
+    max-height: 24px;
+    flex-shrink: 0;
+    object-fit: contain;
+    margin: 0 auto 5px;
 }
 
 .logro strong {
     font-family: var(--font1);
-    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-size: 1.1rem;
     font-weight: 800;
     line-height: 1.1;
 }
 
 .logro span {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     line-height: 1.3;
     opacity: 0.85;
 }
 
+/* HERRAMIENTAS */
+
+.sobre-mi-herramientas {
+    width: 100%;
+    margin-top: 1.2rem;
+    text-align: left;
+}
+
+.sobre-mi-herramientas h3 {
+    display: block;
+    font-family: var(--font1);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--morado);
+    margin-bottom: 0.8rem;
+}
+
 .herramientas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    gap: 1.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .logos {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.6rem;
     list-style: none;
 }
 
 .logos img {
-    width: 44px;
-    height: 44px;
+    width: clamp(32px, 4vw, 50px);
+    height: clamp(32px, 4vw, 50px);
     object-fit: contain;
 }
 
@@ -508,6 +519,7 @@ Adapted for project cards.
     font-size: 0.8rem;
     color: var(--morado);
     opacity: 0.8;
+    text-align: left;
 }
 
 /* ==================== CONTACTO ==================================================== */
@@ -715,6 +727,11 @@ Adapted for project cards.
     gap: 2.5rem;
 }
 
+.proceso.compacto {
+    max-width: 780px;
+    margin-inline: auto;
+}
+
 .paso img {
     width: 100%;
     border-radius: 17px;
@@ -724,6 +741,56 @@ Adapted for project cards.
     margin-top: 0.6rem;
     font-size: 0.9rem;
     color: var(--morado);
+}
+
+.paso.lado {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.paso.lado figcaption {
+    margin-top: 0;
+}
+
+.paso-duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.paso-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.presentacion.invertida {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.presentacion.vertical {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+}
+
+.presentacion.vertical .presentacion-imagen img {
+    width: auto;
+    max-height: 80vh;
+    margin-inline: auto;
+}
+
+.presentacion.horizontal {
+    grid-template-columns: 1fr;
+}
+
+.ficha-doble {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
 }
 
 .video {
@@ -755,6 +822,36 @@ Adapted for project cards.
 .volver:hover {
     background: var(--morado);
     color: var(--marfil);
+    transform: translateY(-2px);
+}
+
+.navegacion-proyecto {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 3rem 0 4rem;
+}
+
+.navegacion-proyecto .volver {
+    margin: 0;
+}
+
+.siguiente {
+    display: block;
+    width: max-content;
+    padding: 0.8rem 2.2rem;
+    border-radius: 12px;
+    background: var(--morado);
+    color: var(--marfil);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.siguiente:hover {
+    background: var(--lila);
+    color: var(--negro);
     transform: translateY(-2px);
 }
 
@@ -842,21 +939,16 @@ Adapted for project cards.
         margin-inline: auto;
     }
 
-    .logros-academicos {
-        gap: 0.4rem;
-        padding: 1rem 0;
-    }
-
-    .logro strong {
-        font-size: 1rem;
-    }
-
-    .logro span {
-        font-size: 0.65rem;
-    }
-
     .herramientas {
+        display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 1.2rem;
+    }
+
+    .logos img {
+        width: 36px;
+        height: 36px;
     }
 
     .boton-correo {
@@ -868,7 +960,22 @@ Adapted for project cards.
         text-align: center;
     }
 
-    .presentacion {
+    .pagina-proyecto {
+        padding-top: 56px;
+    }
+
+    .presentacion,
+    .presentacion.invertida,
+    .presentacion.vertical,
+    .presentacion.horizontal {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-doble {
+        grid-template-columns: 1fr;
+    }
+
+    .paso.lado {
         grid-template-columns: 1fr;
     }
 
@@ -886,99 +993,5 @@ Adapted for project cards.
     .tarjeta-proyecto .miniatura,
     .ir svg {
         transition: none;
-    }
-}
-/* ===== LOGROS Y HERRAMIENTAS ===== */
-
-/* ===== LOGROS ACADÉMICOS ===== */
-
-.logros-academicos {
-    margin-top: 1.2rem;
-    margin-bottom: 0;
-    padding: 0.7rem 0;
-    gap: 0.5rem;
-}
-
-.logro svg {
-    width: 20px;
-    height: 20px;
-}
-
-.logro strong {
-    font-size: 1.1rem;
-}
-
-.logro span {
-    font-size: 0.7rem;
-}
-
-/* ===== HERRAMIENTAS ===== */
-
-.sobre-mi-herramientas {
-    width: 100%;
-    margin-top: 1.2rem;
-    text-align: left;
-}
-
-.sobre-mi-herramientas h3 {
-    display: block;
-    font-family: var(--font1);
-    color: var(--morado);
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
-}
-
-.sobre-mi-herramientas .herramientas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.sobre-mi-herramientas .logos {
-    display: flex;
-    justify-content: flex-start;
-    gap: 0.6rem;
-}
-
-.sobre-mi-herramientas .logos img {
-    width: clamp(32px, 4vw, 50px);
-    height: clamp(32px, 4vw, 50px);
-    object-fit: contain;
-}
-
-.sobre-mi-herramientas .grupo-nombre {
-    font-size: 0.8rem;
-    margin-top: 0.4rem;
-    text-align: left;
-}
-.seccion.sobre-mi > .wrap > h2 {
-    margin-bottom: 1.8rem;
-}
-/* ===== CORRECCIÓN ICONOS DE LOGROS ===== */
-
-.logros-academicos svg,
-.logros-academicos img {
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px;
-    max-height: 24px;
-    flex-shrink: 0;
-    object-fit: contain;
-    margin: 0 auto 5px;
-}
-/* CELULAR */
-
-@media (max-width: 768px) {
-    .sobre-mi-herramientas .herramientas {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1.2rem;
-    }
-
-    .sobre-mi-herramientas .logos img {
-        width: 36px;
-        height: 36px;
     }
 }
