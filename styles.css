@@ -854,6 +854,70 @@ Adapted for project cards.
     color: var(--negro);
     transform: translateY(-2px);
 }
+/* ==================== VISTA AMPLIADA ============================================== */
+
+.ampliable {
+    cursor: zoom-in;
+}
+
+.visor {
+    border: 0;
+    padding: 0;
+    margin: auto;
+    background: transparent;
+    max-width: 96vw;
+    max-height: 96vh;
+}
+
+.visor::backdrop {
+    background: rgba(20, 16, 28, 0.9);
+}
+
+.visor img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 12px;
+}
+
+.visor-cerrar {
+    position: fixed;
+    top: 1rem;
+    right: 1.2rem;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--marfil);
+    color: var(--morado);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.video.vertical {
+    aspect-ratio: 9 / 16;
+    max-width: 360px;
+    margin-inline: auto;
+}
+/* ==================== VIDEOS EN FILA ============================================== */
+
+.videos-fila {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.videos-fila .video.vertical {
+    max-width: none;
+}
+
+@media (max-width: 768px) {
+    .videos-fila {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 /* ==================== CELULAR ===================================================== */
 
