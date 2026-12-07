@@ -17,3 +17,4 @@ document.querySelectorAll('.presentacion-imagen img, .paso img').forEach(img => 
 visor.addEventListener('click', e => {
     if (e.target !== visorImg) visor.close();
 });
+// YAN
